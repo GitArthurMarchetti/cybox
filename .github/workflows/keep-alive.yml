@@ -1,0 +1,30 @@
+name: Keep database alive
+
+# Free databases are paused when nobody uses them.
+# /api/health runs a real query, so a ping every 6 hours counts as activity.
+# If this fails, the database is probably already off: turn it on in its provider's dashboard.
+
+on:
+  schedule:
+    - cron: "29 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # GitHub disables scheduled workflows after 60 days without repo activity.
+      # Re-enabling it on every run resets that timer.
+      - name: Keep this schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-alive.yml/enable"
+
+      - name: Ping /api/health
+        run: >
+          curl -sSf --max-time 60 --retry 4 --retry-delay 15 --retry-all-errors
+          https://cybox-arthurs-projects-fceb2ed4.vercel.app/api/health
