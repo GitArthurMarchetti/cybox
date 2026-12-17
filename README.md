@@ -4,6 +4,8 @@
 
 Cybox is an asset management app organized by department. Each department gets a **room**; rooms hold **categories** (each with its own annual depreciation rate) and categories hold **assets**. Cybox recalculates every asset's value monthly with straight-line depreciation, so you always know what everything is worth today.
 
+**Live:** [cybox-arthurs-projects-fceb2ed4.vercel.app](https://cybox-arthurs-projects-fceb2ed4.vercel.app) (the demo needs no account)
+
 Built by the **Adapto Software House Inc.** team in Vancouver, BC. · [adapto-sh.com](https://www.adapto-sh.com)
 
 ---
@@ -125,6 +127,7 @@ Deleting a room, category or asset marks it as `deletado` (soft delete).
 | `/departamentos` | Your rooms (signed-in area) |
 | `/departamentos/[id]` | A room: categories and assets |
 | `/privacy`, `/terms` | Privacy Policy, Terms of Use |
+| `/api/health` | Runs a small query; pinged every 6 hours by GitHub Actions to keep the database awake |
 
 Only `/departamentos` is protected by the middleware (`src/auth.config.ts`); those pages also check the session themselves, and every server action checks access.
 
