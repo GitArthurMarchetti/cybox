@@ -14,8 +14,9 @@ async function confirmarEmail(token: string): Promise<boolean> {
     return (result as { affectedRows: number }).affectedRows > 0;
 }
 
-export default async function VerificarEmail({ params }: { params: { token: string } }) {
-    const confirmado = await confirmarEmail(params.token);
+export default async function VerificarEmail({ params }: { params: Promise<{ token: string }> }) {
+    const { token } = await params;
+    const confirmado = await confirmarEmail(token);
 
     return (
         <PaginaStatus

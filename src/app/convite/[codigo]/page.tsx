@@ -7,9 +7,9 @@ import { MdErrorOutline, MdMarkEmailUnread, MdSwitchAccount } from "react-icons/
 import ReenviarVerificacao from "@/app/components/Invite/ReenviarVerificacao";
 import { PaginaStatus, classeBotaoPrimario, classeBotaoSecundario } from "@/app/components/PaginaStatus";
 
-export default async function ConviteHandler({ params }: { params: { codigo: string } }) {
+export default async function ConviteHandler({ params }: { params: Promise<{ codigo: string }> }) {
     const session = await auth();
-    const { codigo } = params;
+    const { codigo } = await params;
 
     if (session?.provider === "demo") {
         return (

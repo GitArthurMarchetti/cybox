@@ -12,7 +12,8 @@ import { PaginaStatus, classeBotaoPrimario } from "@/app/components/PaginaStatus
 
 
 
-export default async function DepartamentoDetalhes({ params }: { params: { id: string } }) {
+export default async function DepartamentoDetalhes({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const session = await auth();
 
     if (!session?.user) {
@@ -25,7 +26,7 @@ export default async function DepartamentoDetalhes({ params }: { params: { id: s
         email: session.user.email || '',
         senha: ''
     } as UserType;
-    const departamentoId = Number(params.id);
+    const departamentoId = Number(id);
 
     if (!Number.isInteger(departamentoId) || departamentoId <= 0) {
         notFound();
