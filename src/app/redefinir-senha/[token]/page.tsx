@@ -1,12 +1,13 @@
 "use client"
 
-import { useState } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import { MdCheckCircle, MdLockReset } from "react-icons/md";
 import { PaginaStatus, classeBotaoPrimario } from "@/app/components/PaginaStatus";
 import { redefinirSenha } from "@/app/services/user";
 
-export default function RedefinirSenha({ params }: { params: { token: string } }) {
+export default function RedefinirSenha({ params }: { params: Promise<{ token: string }> }) {
+    const { token } = use(params);
     const [senha, setSenha] = useState("");
     const [confirmacao, setConfirmacao] = useState("");
     const [erro, setErro] = useState<string | null>(null);
@@ -17,7 +18,7 @@ export default function RedefinirSenha({ params }: { params: { token: string } }
         e.preventDefault();
         setErro(null);
         setIsLoading(true);
-        const resultado = await redefinirSenha(params.token, senha, confirmacao);
+        const resultado = await redefinirSenha(token, senha, confirmacao);
         setIsLoading(false);
 
         if (resultado.success) {
